@@ -29,6 +29,12 @@ export function nums(text) {
 export const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
 if (IS_TOUCH) document.documentElement.classList.add('touch');
 
+// Touch screens and small screens (like the 800x480 Raspberry Pi touch display,
+// used with a keyboard and mouse) get the compact layout. Input stays as it is:
+// keyboard hints and the number pad still follow IS_TOUCH.
+export const COMPACT = IS_TOUCH || matchMedia('(max-height: 560px), (max-width: 900px)').matches;
+if (COMPACT) document.documentElement.classList.add('compact');
+
 // Keyboard hints like " (Enter)" only make sense with a keyboard.
 export const kb = (hint) => (IS_TOUCH ? '' : hint);
 
@@ -55,14 +61,14 @@ export function updateBubble(screenPos, babble) {
   bubble.shown = Math.min(bubble.full.length, bubble.shown + 1.5);
   el.textContent = bubble.full.slice(0, Math.ceil(bubble.shown));
   el.classList.remove('hidden');
-  if (IS_TOUCH) { placeBubble(el, screenPos.x, screenPos.y); return; }
+  if (COMPACT) { placeBubble(el, screenPos.x, screenPos.y); return; }
   const x = Math.max(170, Math.min(window.innerWidth - 170, screenPos.x));
   const y = Math.max(el.offsetHeight + 78, screenPos.y);
   el.style.left = x + 'px';
   el.style.top = y + 'px';
 }
 
-// Touch screens: the question card sits mid-screen, so when the speaker is left
+// Compact layout: the question card sits mid-screen, so when the speaker is left
 // of it or behind it, keep the bubble in the space to the left of the card
 // (wrapping narrower if needed) instead of on top of the puzzle.
 export function placeBubble(el, x, y) {
