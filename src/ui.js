@@ -24,9 +24,12 @@ export function nums(text) {
   return String(text).split(/(\d+)/).filter(Boolean).map((part) => (/^\d+$/.test(part) ? h('span', { class: 'num' }, part) : part));
 }
 
-// Phones and tablets (a finger is the main pointer). Touch screens get an
-// on-screen number pad and a layout tuned for small landscape screens.
-export const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
+// Phones and tablets (a finger is the main pointer and there is no mouse).
+// Touch screens get an on-screen number pad and a layout tuned for small
+// landscape screens. A touch screen with a mouse plugged in (like a Raspberry
+// Pi with its touch display) counts as a computer, so the Workshop, keyboard
+// hints and typed answers work as usual.
+export const IS_TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
 if (IS_TOUCH) document.documentElement.classList.add('touch');
 
 // Touch screens and small screens (like the 800x480 Raspberry Pi touch display,
