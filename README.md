@@ -22,9 +22,13 @@ On GitHub, go to **Settings → Pages**, set **Source** to "Deploy from a branch
 
 ### Phones and tablets
 
-It works on phones and tablets turned sideways (holding a phone upright shows a "turn your phone sideways" screen). The math games get a big on-screen number pad, and the layout shrinks to fit small screens. On a computer, nothing changes. **Grown-ups → On-screen number pad** can force the pad on (for a touchscreen laptop) or off. The Workshop only works on a computer with a mouse, and says so when opened on a phone or tablet.
+It works on phones and tablets turned sideways (holding a phone upright shows a "turn your phone sideways" screen). The math games get a big on-screen number pad, and the layout shrinks to fit small screens. On a normal-size computer screen, nothing changes. **Grown-ups → On-screen number pad** can force the pad on (for a touchscreen laptop) or off. The Workshop only works on a computer with a mouse, and says so when opened on a phone or tablet. A touch screen with a mouse plugged in (like a Raspberry Pi with its touch display) counts as a computer, so everything works as usual there.
 
 Progress is saved in the browser on that computer. **Grown-ups → Download backup** saves a copy you can load somewhere else.
+
+### Small screens
+
+On a small screen (up to 560 pixels tall or 900 wide, like the 800×480 Raspberry Pi touch display) the game uses a compact layout, so everything fits without scrolling. It picks the layout when the page loads, so reload after changing the window size. For the most room, run the browser full screen (F11), or start Chromium in kiosk mode: `chromium --kiosk http://localhost:8000` (on older Raspberry Pi OS the command is `chromium-browser`).
 
 ### Playing on more than one device
 

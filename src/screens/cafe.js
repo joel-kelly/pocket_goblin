@@ -2,7 +2,7 @@
 // single orders (times tables) → two-item orders → splitting the bill (division)
 // → making change. Faster service = bigger tips.
 import * as THREE from '../../vendor/three.module.min.js';
-import { h, button, floater, modalOpen, nums, kb, IS_TOUCH, placeBubble } from '../ui.js';
+import { h, button, floater, modalOpen, nums, kb, COMPACT, placeBubble } from '../ui.js';
 import { sfx } from '../audio.js';
 import { VoxelModel, buildMesh } from '../voxel.js';
 import { FX } from '../fx.js';
@@ -58,7 +58,7 @@ export class CafeScreen {
     this.camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 1, 600);
     // Retro look: frame on the cook, tilt down to show the floor, and pull back to show
     // more of the diner. (Phones and tablets already pull back; see frameCamera.)
-    Object.assign(this.camera.userData, { focusZ: GOB_POS.z, retroPitch: 12, retroZoom: IS_TOUCH ? 1 : 1.45, retroLift: IS_TOUCH ? 10 : 26 });
+    Object.assign(this.camera.userData, { focusZ: GOB_POS.z, retroPitch: 12, retroZoom: COMPACT ? 1 : 1.45, retroLift: COMPACT ? 10 : 26 });
     this.scene.add(new THREE.HemisphereLight('#fff2e0', '#5a4050', 1.7));
     const sun = new THREE.DirectionalLight('#fff3dd', 1.9);
     sun.position.set(30, 70, 60);
@@ -88,7 +88,7 @@ export class CafeScreen {
     for (const [x, y, z] of [[-53, 14, 4], [-51, 15, 4], [-52, 17, 4]]) { room.set(x, y, z, '#ffffff'); }
     room.set(-53, 14, 5, '#1b1020'); room.set(-51, 15, 5, '#1b1020'); room.set(-52, 17, 5, '#1b1020');
     S.add(buildMesh(room, { jitter: 0.06 }));
-    if (IS_TOUCH) this.addBackdrop();
+    if (COMPACT) this.addBackdrop();
 
     // Signs
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(56, 9), new THREE.MeshBasicMaterial({
@@ -530,7 +530,7 @@ export class CafeScreen {
   }
 
   update(dt) {
-    if (IS_TOUCH) this.frameCamera(dt);
+    if (COMPACT) this.frameCamera(dt);
     if (this.retro) this.retroScenery.update(performance.now() / 1000);
     const c = this.customer;
     if (c) {
@@ -553,7 +553,7 @@ export class CafeScreen {
       if (show) {
         const pos = this.game.world.toScreen(c.headTop());
         el.textContent = this.custText;
-        if (IS_TOUCH) placeBubble(el, pos.x, pos.y);
+        if (COMPACT) placeBubble(el, pos.x, pos.y);
         else {
           el.style.left = Math.max(170, pos.x) + 'px';
           el.style.top = Math.max(el.offsetHeight + 78, pos.y) + 'px';

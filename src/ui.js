@@ -24,10 +24,19 @@ export function nums(text) {
   return String(text).split(/(\d+)/).filter(Boolean).map((part) => (/^\d+$/.test(part) ? h('span', { class: 'num' }, part) : part));
 }
 
-// Phones and tablets (a finger is the main pointer). Touch screens get an
-// on-screen number pad and a layout tuned for small landscape screens.
-export const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
+// Phones and tablets (a finger is the main pointer and there is no mouse).
+// Touch screens get an on-screen number pad and a layout tuned for small
+// landscape screens. A touch screen with a mouse plugged in (like a Raspberry
+// Pi with its touch display) counts as a computer, so the Workshop, keyboard
+// hints and typed answers work as usual.
+export const IS_TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
 if (IS_TOUCH) document.documentElement.classList.add('touch');
+
+// Touch screens and small screens (like the 800x480 Raspberry Pi touch display,
+// used with a keyboard and mouse) get the compact layout. Input stays as it is:
+// keyboard hints and the number pad still follow IS_TOUCH.
+export const COMPACT = IS_TOUCH || matchMedia('(max-height: 560px), (max-width: 900px)').matches;
+if (COMPACT) document.documentElement.classList.add('compact');
 
 // Keyboard hints like " (Enter)" only make sense with a keyboard.
 export const kb = (hint) => (IS_TOUCH ? '' : hint);
@@ -55,14 +64,14 @@ export function updateBubble(screenPos, babble) {
   bubble.shown = Math.min(bubble.full.length, bubble.shown + 1.5);
   el.textContent = bubble.full.slice(0, Math.ceil(bubble.shown));
   el.classList.remove('hidden');
-  if (IS_TOUCH) { placeBubble(el, screenPos.x, screenPos.y); return; }
+  if (COMPACT) { placeBubble(el, screenPos.x, screenPos.y); return; }
   const x = Math.max(170, Math.min(window.innerWidth - 170, screenPos.x));
   const y = Math.max(el.offsetHeight + 78, screenPos.y);
   el.style.left = x + 'px';
   el.style.top = y + 'px';
 }
 
-// Touch screens: the question card sits mid-screen, so when the speaker is left
+// Compact layout: the question card sits mid-screen, so when the speaker is left
 // of it or behind it, keep the bubble in the space to the left of the card
 // (wrapping narrower if needed) instead of on top of the puzzle.
 export function placeBubble(el, x, y) {

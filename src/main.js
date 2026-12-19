@@ -5,7 +5,7 @@ import { sfx, setSoundEnabled, unlockAudio } from './audio.js';
 import { LINES, pick } from './lines.js';
 import { getItem, getModel, setCustomItems, addShippedItems } from './items.js';
 import { SKINS } from './goblinModel.js';
-import { h, button, say, updateBubble, modal, modalOpen, closePanel, IS_TOUCH } from './ui.js';
+import { h, button, say, updateBubble, modal, modalOpen, closePanel, COMPACT } from './ui.js';
 import { showNumpad, numpadWanted } from './numpad.js';
 import { HomeScreen } from './screens/home.js';
 import { GauntletScreen } from './screens/gauntlet.js';
@@ -180,7 +180,7 @@ function onboarding() {
   ), { dismissable: false });
   setTimeout(() => kid.focus(), 50);
   m.box.classList.add('onboard');
-  if (!IS_TOUCH) m.box.style.marginLeft = '34vw';
+  if (!COMPACT) m.box.style.marginLeft = '34vw';
   world.setView('side');
 }
 
